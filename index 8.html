@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noctride — Own the Night</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0c;
+  --bg2:#111114;
+  --card:#18181d;
+  --line:#27272e;
+  --text:#f3f2ee;
+  --dim:#9a98a3;
+  --amber:#ff9d3d;
+  --red:#ff4747;
+  --amber-dim:rgba(255,157,61,0.1);
+  --red-dim:rgba(255,71,71,0.08);
+  --radius:14px;
+  --radius-lg:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 6vw;
+  background:rgba(10,10,12,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-icon{width:32px;height:32px;position:relative;}
+.logo-icon svg{width:100%;height:100%;}
+.logo-text{font-weight:900;font-size:18px;letter-spacing:-0.3px;}
+.logo-text span{color:var(--amber);}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:500;transition:color .15s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{
+  background:var(--amber);color:#0a0a0c;
+  font-weight:700;font-size:13px;
+  padding:10px 20px;border-radius:100px;
+  text-decoration:none;
+  transition:transform .15s,box-shadow .15s;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 0 24px rgba(255,157,61,0.4);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:140px 6vw 80px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 600px 400px at 80% 10%,rgba(255,157,61,0.08),transparent 60%),
+    radial-gradient(ellipse 500px 400px at 10% 90%,rgba(255,71,71,0.05),transparent 60%);
+  pointer-events:none;
+}
+.eyebrow{
+  font-size:11px;color:var(--amber);font-weight:700;
+  letter-spacing:0.16em;text-transform:uppercase;
+  margin-bottom:20px;display:flex;align-items:center;gap:8px;
+}
+.eyebrow-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 8px var(--amber);
+  animation:pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+h1{font-size:clamp(52px,9vw,120px);line-height:0.92;font-weight:900;letter-spacing:-0.03em;max-width:900px;}
+h1 .acc{color:var(--amber);}
+.hero-sub{font-size:clamp(15px,1.8vw,18px);color:var(--dim);max-width:500px;margin-top:24px;line-height:1.6;}
+.hero-ctas{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap;}
+.btn{
+  font-weight:700;font-size:14px;padding:14px 26px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  transition:transform .15s,box-shadow .15s;display:inline-block;
+}
+.btn-primary{background:var(--amber);color:#0a0a0c;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(255,157,61,0.45);}
+.btn-ghost{color:var(--text);border:1px solid var(--line);background:transparent;}
+.btn-ghost:hover{border-color:var(--dim);background:var(--bg2);}
+
+/* Route line */
+.route-wrap{margin-top:60px;max-width:680px;}
+.route-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;}
+.route-labels .from{color:var(--amber);}
+.route-labels .to{color:var(--red);}
+.route-track{position:relative;height:2px;background:repeating-linear-gradient(to right,var(--line) 0 5px,transparent 5px 10px);}
+.route-dot{
+  position:absolute;top:50%;left:0;
+  width:12px;height:12px;margin-top:-6px;border-radius:50%;
+  background:var(--amber);box-shadow:0 0 14px 3px rgba(255,157,61,0.6);
+  animation:travel 4s ease-in-out infinite;
+}
+@keyframes travel{
+  0%{left:0;background:var(--amber);box-shadow:0 0 14px 3px rgba(255,157,61,0.6);}
+  50%{left:calc(100% - 12px);background:var(--red);box-shadow:0 0 14px 3px rgba(255,71,71,0.6);}
+  100%{left:0;background:var(--amber);box-shadow:0 0 14px 3px rgba(255,157,61,0.6);}
+}
+.route-meta{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--dim);}
+
+/* ── SECTIONS ── */
+section{padding:100px 6vw;}
+.sec-eye{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;}
+h2{font-size:clamp(30px,4.5vw,48px);font-weight:900;letter-spacing:-0.02em;line-height:1.05;}
+.sec-sub{color:var(--dim);margin-top:14px;font-size:16px;line-height:1.6;max-width:520px;}
+.sec-head{margin-bottom:50px;}
+
+/* ── PROBLEM ── */
+.problem{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;}
+.stat-card{background:var(--bg2);padding:32px 28px;}
+.stat-n{font-size:44px;font-weight:900;color:var(--amber);letter-spacing:-0.02em;line-height:1;}
+.stat-l{color:var(--dim);font-size:13px;margin-top:8px;line-height:1.5;}
+
+/* ── EVENT (HERO SECTION) ── */
+.event-section{background:var(--bg);}
+.event-banner{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  position:relative;
+}
+.event-banner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 500px 300px at 80% 50%,rgba(255,157,61,0.06),transparent);
+  pointer-events:none;
+}
+.event-top{
+  padding:36px 36px 0;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  flex-wrap:wrap;gap:20px;
+}
+.event-partner{
+  display:flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--amber);
+}
+.partner-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);}
+.event-badge{
+  background:var(--amber);color:#0a0a0c;
+  font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  padding:6px 14px;border-radius:100px;
+}
+.event-body{padding:28px 36px 36px;}
+.event-name{font-size:clamp(36px,5vw,64px);font-weight:900;letter-spacing:-0.02em;line-height:0.95;}
+.event-name .gc{color:var(--amber);}
+.event-meta-row{
+  display:flex;gap:28px;margin-top:20px;flex-wrap:wrap;
+}
+.event-meta-item{font-size:13px;color:var(--dim);}
+.event-meta-item b{color:var(--text);display:block;font-size:15px;margin-bottom:2px;}
+
+/* Seat counter */
+.seat-counter{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--amber-dim);border:1px solid rgba(255,157,61,0.2);
+  border-radius:100px;padding:8px 18px;margin-top:20px;
+}
+.seat-num{font-size:20px;font-weight:900;color:var(--amber);}
+.seat-label{font-size:13px;color:var(--dim);}
+
+.event-divider{height:1px;background:var(--line);margin:0 36px;}
+
+.event-includes{padding:28px 36px;}
+.includes-title{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--dim);margin-bottom:16px;}
+.includes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;}
+.include-item{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;
+}
+.include-item .ico{font-size:20px;margin-bottom:8px;}
+.include-item .ititle{font-size:13px;font-weight:700;color:var(--text);}
+.include-item .isub{font-size:12px;color:var(--dim);margin-top:2px;}
+
+/* ── HOW IT WORKS ── */
+.steps{display:flex;flex-direction:column;max-width:720px;}
+.step{display:flex;gap:24px;padding:28px 0;border-top:1px solid var(--line);}
+.step:last-child{border-bottom:1px solid var(--line);}
+.step-n{font-size:36px;font-weight:900;color:var(--line);min-width:52px;}
+.step h3{font-size:18px;font-weight:700;margin-bottom:6px;}
+.step p{color:var(--dim);font-size:14px;line-height:1.6;max-width:460px;}
+
+/* ── BOOKING ── */
+.booking{background:var(--bg2);border-top:1px solid var(--line);}
+.booking-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--dim);margin-bottom:7px;}
+.field input,.field select{
+  width:100%;background:var(--bg);border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px;color:var(--text);
+  font-family:'Inter';font-size:14px;outline:none;
+  transition:border-color .15s;
+}
+.field input:focus,.field select:focus{border-color:var(--amber);}
+.field select option{background:var(--bg);}
+.field-row{display:flex;gap:12px;}
+.field-row .field{flex:1;}
+.pay-btn{
+  width:100%;background:var(--amber);color:#0a0a0c;
+  font-weight:700;font-size:15px;padding:15px;
+  border:none;border-radius:12px;cursor:pointer;margin-top:6px;
+  transition:transform .15s,box-shadow .15s;font-family:'Inter';
+}
+.pay-btn:hover{transform:translateY(-1px);box-shadow:0 0 24px rgba(255,157,61,0.4);}
+.pay-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+.form-note{font-size:12px;color:var(--dim);text-align:center;margin-top:12px;line-height:1.5;}
+.form-note.error{color:var(--red);}
+.form-note.success{color:#4dffb4;}
+
+.booking-copy h2{margin-bottom:16px;}
+.trust-list{margin-top:28px;display:flex;flex-direction:column;gap:12px;}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim);}
+.trust-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0;}
+
+/* ── FOOTER ── */
+footer{
+  padding:44px 6vw 36px;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:16px;
+}
+.foot-links{display:flex;gap:20px;}
+.foot-links a{color:var(--dim);text-decoration:none;font-size:13px;}
+.foot-links a:hover{color:var(--text);}
+.foot-tag{font-size:12px;color:var(--dim);}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;
+  z-index:200;padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:36px;
+  max-width:360px;width:100%;text-align:center;
+}
+.modal-ico{font-size:40px;margin-bottom:16px;}
+.modal h3{font-size:20px;font-weight:700;margin-bottom:8px;}
+.modal p{color:var(--dim);font-size:14px;line-height:1.6;margin-bottom:24px;}
+.modal-btn{
+  background:var(--amber);color:#0a0a0c;border:none;
+  border-radius:10px;padding:12px 28px;font-weight:700;cursor:pointer;font-size:14px;
+  font-family:'Inter';
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .stat-grid{grid-template-columns:1fr;}
+  .booking-wrap{grid-template-columns:1fr;gap:36px;}
+  .nav-links{display:none;}
+  .event-top{flex-direction:column;}
+  .event-body,.event-includes{padding:20px;}
+  .event-top{padding:24px 20px 0;}
+  .event-divider{margin:0 20px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .route-dot,.eyebrow-dot{animation:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <svg height="26" viewBox="0 0 260 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="28" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="900" font-size="32" fill="#f3f2ee" letter-spacing="-1">NOCT</text>
+      <text x="90" y="28" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="900" font-size="32" fill="#ff9d3d" letter-spacing="-1">RIDE</text>
+      <rect x="90" y="32" width="82" height="2.5" rx="1.2" fill="#ff9d3d" opacity="0.8"/>
+    </svg>
+  </a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#event">Events</a>
+    <a href="#book">Book</a>
+  </div>
+  <a href="#book" class="nav-cta">Book a seat</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow"><span class="eyebrow-dot"></span>Lagos Late-Night Transit</div>
+  <h1>Own the<br><span class="acc">Night.</span></h1>
+  <p class="hero-sub">Pre-booked, security-escorted shuttles for Lagos ravers. No surge pricing. No stranded 3AM rides. Just a seat that's already yours.</p>
+  <div class="hero-ctas">
+    <a href="#book" class="btn btn-primary">Reserve your seat</a>
+    <a href="#how" class="btn btn-ghost">How it works</a>
+  </div>
+  <div class="route-wrap">
+    <div class="route-labels"><span class="from">Mainland Hub</span><span class="to">Event Venue</span></div>
+    <div class="route-track"><div class="route-dot"></div></div>
+    <div class="route-meta"><span>Departs on time, every time</span><span>Return after event</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section style="background:var(--bg);border-top:1px solid var(--line);">
+  <div class="sec-head" style="margin-bottom:0;">
+    <div class="sec-eye">What is Noctride</div>
+    <h2 style="max-width:780px;">A technology-enabled, asset-light night transit network.</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:40px;">
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Operating Hours</div>
+      <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px);">3:00 PM – 5:00 AM</div>
+      <div style="font-size:14px;color:var(--dim);line-height:1.6;margin-top:6px;">Exclusively off-peak hours targeting late-night eventgoers, shift workers, and nightlife consumers across Lagos.</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">The Solution</div>
+      <div style="font-size:14px;color:var(--dim);line-height:1.6;margin-top:6px;">Pre-booked 30-seater Coaster buses operating between gated, CCTV-monitored Safe Hubs — bypassing surge pricing and unmonitored roadside hazards entirely.</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Business Model</div>
+      <div style="font-size:14px;color:var(--dim);line-height:1.6;margin-top:6px;">Asset-light wet-lease fleet partnerships with fixed, predictable seat fares — delivering a safe, premium group transit layer for the Lagos nighttime economy.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="sec-head">
+    <div class="sec-eye">The problem</div>
+    <h2>Getting home shouldn't be the scariest part of the night.</h2>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-n">3–5×</div>
+      <div class="stat-l">Surge multiplier on ride-hailing apps when events let out late at night</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-n">₦25K+</div>
+      <div class="stat-l">Average solo cross-bridge fare at peak surge, one way</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-n">0</div>
+      <div class="stat-l">Vetted security personnel on a solo ride-hailing trip home at 3AM</div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENT -->
+<section class="event-section" id="event">
+  <div class="sec-head">
+    <div class="sec-eye">Now live</div>
+    <h2>Noctride × Group Collective</h2>
+    <p class="sec-sub">We've partnered with The Group Collective for their next Lagos event. Your safe ride home is now one booking away.</p>
+  </div>
+
+  <div class="event-banner">
+    <div class="event-top">
+      <div class="event-partner">
+        <span class="partner-dot"></span>
+        Official transport partner
+      </div>
+      <div class="event-badge">Seats available</div>
+    </div>
+
+    <div class="event-body">
+      <div class="event-name">V7 by <span class="gc">The Group<br>Collective</span></div>
+      <div class="event-meta-row">
+        <div class="event-meta-item"><b>October 3rd, 2026</b>Date</div>
+        <div class="event-meta-item"><b>Lagos, Nigeria</b>Location</div>
+        <div class="event-meta-item"><b>Round Trip</b>Shuttle type</div>
+      </div>
+      <div class="seat-counter">
+        <span class="seat-num" id="seatCount">28</span>
+        <span class="seat-label">seats remaining</span>
+      </div>
+    </div>
+
+    <div class="event-divider"></div>
+
+    <div class="event-includes">
+      <div class="includes-title">What's included</div>
+      <div class="includes-grid">
+        <div class="include-item">
+          <div class="ico">🚌</div>
+          <div class="ititle">30-seater shuttle</div>
+          <div class="isub">Comfortable coaster bus</div>
+        </div>
+        <div class="include-item">
+          <div class="ico">🛡️</div>
+          <div class="ititle">Vetted security</div>
+          <div class="isub">2 personnel on board</div>
+        </div>
+        <div class="include-item">
+          <div class="ico">🕐</div>
+          <div class="ititle">Fixed times</div>
+          <div class="isub">Departs on schedule</div>
+        </div>
+        <div class="include-item">
+          <div class="ico">🔒</div>
+          <div class="ititle">Pre-paid</div>
+          <div class="isub">Seat locked before event</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background:var(--bg2);border-top:1px solid var(--line);">
+  <div class="sec-head">
+    <div class="sec-eye">How it works</div>
+    <h2>Three steps.<br>Zero stress.</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">01</div>
+      <div>
+        <h3>Reserve your seat</h3>
+        <p>Pick your pickup hub and pay online. Your seat is locked the moment payment clears — before you even leave for the event.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">02</div>
+      <div>
+        <h3>Get your pickup details</h3>
+        <p>We send your exact pickup location and departure time straight to WhatsApp. No app to download.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">03</div>
+      <div>
+        <h3>Ride home, escorted</h3>
+        <p>Board at your hub with two vetted security personnel on the bus. Doors close on time, every time. You're home before sunrise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="booking-wrap">
+    <div class="booking-copy">
+      <div class="sec-eye">Reserve now</div>
+      <h2>Your seat.<br>Locked in.</h2>
+      <p class="sec-sub" style="margin-top:14px;">Seats available for V7 by The Group Collective — October 3rd, The Country Beach Lekki. First-come, first-served. Once they're gone, they're gone.</p>
+      <div class="trust-list">
+        <div class="trust-item"><span class="trust-dot"></span>No surge pricing, ever</div>
+        <div class="trust-item"><span class="trust-dot"></span>Vetted security on every bus</div>
+        <div class="trust-item"><span class="trust-dot"></span>Fixed departure — bus leaves on time</div>
+        <div class="trust-item"><span class="trust-dot"></span>WhatsApp confirmation within minutes</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="bookForm">
+        <div class="field">
+          <label>Full name</label>
+          <input type="text" id="fname" placeholder="Your full name" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>WhatsApp number</label>
+            <input type="tel" id="fphone" placeholder="0801 234 5678" required>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="femail" placeholder="you@email.com" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Event</label>
+          <select id="fevent" required>
+            <option value="">Select event</option>
+            <option value="v7">V7 by The Group Collective — October 3rd, 2026</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Pickup hub</label>
+          <select id="fhub" required>
+            <option value="">Select your pickup point</option>
+            <option value="icm">Ikeja City Mall, Ikeja — 3:00 PM</option>
+            <option value="secretariat">Lagos State Secretariat, Ikeja — 3:05 PM</option>
+            <option value="mrs">MRS Filling Station, Akoka — 3:30 PM</option>
+            <option value="onike">Onike Roundabout, Yaba — 3:45 PM</option>
+          </select>
+        </div>
+        <div id="hubInfo" style="display:none;background:var(--amber-dim);border:1px solid rgba(255,157,61,0.2);border-radius:10px;padding:12px 14px;margin-bottom:16px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;">Your pickup details</div>
+          <div style="font-size:13px;color:var(--text)" id="hubInfoText"></div>
+        </div>
+        <button type="submit" class="pay-btn" id="payBtn">Reserve seat — ₦13,500</button>
+        <p class="form-note" id="formNote">Secure payment via Paystack · Cards, bank transfer & USSD</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">
+    <svg height="22" viewBox="0 0 260 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="28" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="900" font-size="32" fill="#f3f2ee" letter-spacing="-1">NOCT</text>
+      <text x="90" y="28" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="900" font-size="32" fill="#ff9d3d" letter-spacing="-1">RIDE</text>
+      <rect x="90" y="32" width="82" height="2.5" rx="1.2" fill="#ff9d3d" opacity="0.8"/>
+    </svg>
+  </a>
+  <div class="foot-links">
+    <a href="#how">How it works</a>
+    <a href="#event">Events</a>
+    <a href="#book">Book a seat</a>
+    <a href="https://www.instagram.com/noctride.ng?igsh=ZnA1MzhrZGk2N2Ew" target="_blank">Instagram</a>
+  </div>
+  <div class="foot-tag">Lagos, Nigeria · noctride-ng.vercel.app</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-ico" id="modalIco">🌙</div>
+    <h3 id="modalTitle">Seat reserved</h3>
+    <p id="modalBody">Payment confirmed. Your pickup details are on the way to your WhatsApp now. See you on the 3rd.</p>
+    <div id="passCard" style="display:none;background:var(--bg);border:1px solid var(--amber);border-radius:12px;padding:16px;margin:16px 0;text-align:left;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">🎟 Your Noctride Pass</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <div style="font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;">Name</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text)" id="passName">—</div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;">Pass ID</div>
+          <div style="font-size:13px;font-weight:700;color:var(--amber)" id="passId">—</div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;">Event</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text)">V7 · Oct 3rd, 2026</div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;">Pickup</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text)" id="passHub">—</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:10px;color:var(--dim);">Screenshot this pass · Pickup details sent to your WhatsApp</div>
+    </div>
+    <button class="modal-btn" onclick="document.getElementById('modal').classList.remove('open')">Got it</button>
+  </div>
+</div>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+// ── EMAILJS SETUP ─────────────────────────────────────────
+// Steps to activate email notifications:
+// 1. Go to emailjs.com → create free account
+// 2. Add Gmail service → connect noctride.ng@gmail.com
+// 3. Create two email templates (buyer confirmation + your alert)
+// 4. Replace the three placeholders below with your real IDs
+const EMAILJS_PUBLIC_KEY    = "84oYvJyLQ51yE0Nw4";
+const EMAILJS_SERVICE_ID    = "service_x9knyoi";           // Email Services tab
+const EMAILJS_TEMPLATE_ID   = "template_qscbiv4";
+const EMAILJS_READY = !EMAILJS_PUBLIC_KEY.includes('YOUR_');
+if(EMAILJS_READY) emailjs.init(EMAILJS_PUBLIC_KEY);
+
+// ── PAYSTACK ──────────────────────────────────────────────
+// TEST MODE — switch to live key when ready:
+// pk_live_52982afd7966d6b2bd5323229f521f569d27db4d
+const PAYSTACK_KEY  = "pk_live_52982afd7966d6b2bd5323229f521f569d27db4d";
+
+// ── GOOGLE SHEETS SYNC ────────────────────────────────────
+const SHEETS_URL = "https://script.google.com/macros/s/AKfycbyk-jwntQpYNj5u1bNVHpYWg9WpheHOdihtPNVkSmea-IAgbbUihu-7paDUpur2DUjN/exec";
+
+// ── TIERED PRICING + TIMES BY HUB ────────────────────────
+const HUB_PRICES = {
+  'icm':         { kobo: 1300000, label: '₦13,000', time: '3:00 PM',  location: 'Ikeja City Mall, Ikeja' },
+  'secretariat': { kobo: 1300000, label: '₦13,000', time: '3:05 PM',  location: 'Lagos State Secretariat, Ikeja' },
+  'mrs':         { kobo: 1150000, label: '₦11,500', time: '3:30 PM', location: 'MRS Filling Station, Akoka' },
+  'onike':       { kobo: 1000000, label: '₦10,000', time: '3:45 PM', location: 'Onike Roundabout, Yaba' },
+};
+
+// Update button price + hub info when hub is selected
+document.getElementById('fhub').addEventListener('change', function(){
+  const btn = document.getElementById('payBtn');
+  const info = document.getElementById('hubInfo');
+  const infoText = document.getElementById('hubInfoText');
+  const hub = HUB_PRICES[this.value];
+  if(hub){
+    btn.textContent = `Reserve seat — ${hub.label}`;
+    infoText.textContent = `📍 ${hub.location}  ·  🕙 Departure: ${hub.time}  ·  Return after event`;
+    info.style.display = 'block';
+  } else {
+    btn.textContent = 'Reserve seat';
+    info.style.display = 'none';
+  }
+});
+
+// ── NOCTRIDE WHATSAPP NUMBER ──────────────────────────────
+const NOCTRIDE_WA = "2349058817072"; // Noctride WhatsApp
+
+// ── SEAT COUNTER ──────────────────────────────────────────
+let SEATS_REMAINING = 28;
+document.getElementById('seatCount').textContent = SEATS_REMAINING;
+
+// ── FORM SUBMIT ───────────────────────────────────────────
+document.getElementById('bookForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name  = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const event = document.getElementById('fevent').value;
+  const hub   = document.getElementById('fhub').value;
+  const btn   = document.getElementById('payBtn');
+  const note  = document.getElementById('formNote');
+
+  if(!name||!phone||!email||!event||!hub){
+    note.textContent = 'Please fill in every field before paying.';
+    note.className = 'form-note error';
+    return;
+  }
+  if(SEATS_REMAINING <= 0){
+    showModal('😔','Sold out','All 28 seats are taken. Follow @noctride.ng to hear about the next run.');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Opening secure checkout...';
+
+  const hubPrice = HUB_PRICES[hub] || HUB_PRICES['icm'] || HUB_PRICES[Object.keys(HUB_PRICES)[0]];
+
+  const handler = PaystackPop.setup({
+    key: PAYSTACK_KEY,
+    email: email,
+    amount: hubPrice.kobo,
+    currency: 'NGN',
+    metadata:{
+      custom_fields:[
+        {display_name:'Full Name',  variable_name:'full_name', value: name},
+        {display_name:'WhatsApp',   variable_name:'whatsapp',  value: phone},
+        {display_name:'Pickup Hub', variable_name:'hub',       value: hub},
+        {display_name:'Event',      variable_name:'event',     value: event},
+      ]
+    },
+    callback: function(res){
+      SEATS_REMAINING = Math.max(0, SEATS_REMAINING - 1);
+      document.getElementById('seatCount').textContent = SEATS_REMAINING;
+      btn.disabled = false;
+      btn.textContent = 'Reserve seat';
+      document.getElementById('bookForm').reset();
+      note.textContent = 'Secure payment via Paystack · Cards, bank transfer & USSD';
+      note.className = 'form-note';
+
+      // ── GENERATE PASS ID ──────────────────────────────────
+      const passId = 'NCT-V7-' + Math.random().toString(36).substring(2,6).toUpperCase() + '-' + Date.now().toString().slice(-4);
+      const selectedHub = HUB_PRICES[hub] || HUB_PRICES['icm'] || HUB_PRICES[Object.keys(HUB_PRICES)[0]];
+      const hubLabel = selectedHub.location;
+
+      // ── GOOGLE SHEETS SYNC ────────────────────────────────
+      fetch(SHEETS_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          name:    name,
+          email:   email,
+          whatsapp:phone,
+          hub:     hubLabel,
+          event:   'V7 by The Group Collective — October 3rd, 2026',
+          passId:  passId,
+          ref:     res.reference,
+          amount:  selectedHub.label,
+          time:    selectedHub.time,
+        })
+      }).catch(err => console.warn('Sheets sync error:', err));
+
+      // ── POPULATE PASS CARD ────────────────────────────────
+      document.getElementById('passName').textContent = name;
+      document.getElementById('passId').textContent   = passId;
+      document.getElementById('passHub').textContent  = hubLabel;
+      document.getElementById('passCard').style.display = 'block';
+
+      // ── 1. SEND EMAIL CONFIRMATION ────────────────────────
+      if(EMAILJS_READY){
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_name:    name,
+          to_email:   email,
+          event_name: 'V7 by The Group Collective',
+          event_date: 'October 3rd, 2026',
+          pickup_hub: hubLabel + ', Mainland',
+          whatsapp:   phone,
+          ref:        res.reference,
+          pass_id:    passId,
+          admin_email:'noctride.ng@gmail.com',
+        }).catch(err => console.warn('EmailJS error:', err));
+      }
+
+      // ── 2. WHATSAPP ───────────────────────────────────────
+      const rawPhone = phone.replace(/\D/g,'');
+      const intlPhone = rawPhone.startsWith('0')
+        ? '234' + rawPhone.slice(1)
+        : rawPhone.startsWith('234') ? rawPhone : '234' + rawPhone;
+
+      // Message to buyer
+      const waBuyerMsg = encodeURIComponent(
+        `Hi ${name} 🌙\n\n` +
+        `Your Noctride seat is confirmed!\n\n` +
+        `🎟 *Pass ID:* ${passId}\n` +
+        `*Event:* V7 by The Group Collective\n` +
+        `*Date:* October 3rd, 2026\n` +
+        `*Pickup:* ${hubLabel}, Mainland\n` +
+        `*Payment Ref:* ${res.reference}\n\n` +
+        `We'll send your exact pickup time and location 48 hours before the event.\n\n` +
+        `See you on the 3rd. Own the Night! 🔥\n` +
+        `— Noctride Team`
+      );
+
+      // Admin alert to your Noctride number
+      const waAdminMsg = encodeURIComponent(
+        `🔔 *NEW NOCTRIDE BOOKING*\n\n` +
+        `🎟 Pass ID: ${passId}\n` +
+        `👤 Name: ${name}\n` +
+        `📞 WhatsApp: ${phone}\n` +
+        `📧 Email: ${email}\n` +
+        `📍 Pickup: ${hubLabel}, Mainland\n` +
+        `🎉 Event: V7 · Oct 3rd, 2026\n` +
+        `💳 Ref: ${res.reference}\n` +
+        `💰 Amount: ${selectedHub.label}\n` +
+        `🪑 Seats left: ${SEATS_REMAINING}`
+      );
+
+      // Step 1 — open WhatsApp to send buyer their confirmation
+      setTimeout(() => {
+        window.open(`https://wa.me/${intlPhone}?text=${waBuyerMsg}`, '_blank');
+      }, 600);
+
+      // Step 2 — open WhatsApp to alert you (admin) of the new booking
+      setTimeout(() => {
+        window.open(`https://wa.me/${NOCTRIDE_WA}?text=${waAdminMsg}`, '_blank');
+      }, 1800);
+
+      showModal('✅', `You're in, ${name.split(' ')[0]}!`,
+        `Pass ID: ${passId} · Your booking details are heading to your WhatsApp now.`);
+    },
+    onClose: function(){
+      btn.disabled = false;
+      btn.textContent = 'Reserve seat';
+      note.textContent = 'Checkout closed — your seat was not charged.';
+      note.className = 'form-note';
+    }
+  });
+
+  handler.openIframe();
+});
+
+function showModal(ico, title, body){
+  document.getElementById('modalIco').textContent   = ico;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').textContent  = body;
+  document.getElementById('modal').classList.add('open');
+}
+</script>
+
+</body>
+</html>
